@@ -14,6 +14,7 @@
     <meta name="mobile-web-app-capable" content="yes">
 
     <style>
+        html { font-size: 19px; }
         :root { --bg: #f2f2f7; --card: #fff; --text: #000; --accent: #007aff; --sub: #6c757d; }
         @media (prefers-color-scheme: dark) {
             :root { --bg: #000; --card: #1c1c1e; --text: #fff; --accent: #0a84ff; --sub: #aeaeb2; }
@@ -21,16 +22,16 @@
         body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); touch-action: pan-y; }
         header { padding: 16px 0; }
         .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        h1 { font-size: 28px; margin: 0; }
+        h1 { font-size: 1.55rem; margin: 0; }
         .btn-today { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 6px 12px; font-weight: 600; cursor: pointer; display: none; }
         .nav { display: flex; justify-content: space-between; align-items: center; background: var(--card); border-radius: 12px; padding: 8px 12px; }
-        .nav button { background: none; border: none; color: var(--accent); font-size: 22px; cursor: pointer; }
-        .sub { font-weight: 600; color: var(--accent); font-size: 15px; }
+        .nav button { background: none; border: none; color: var(--accent); font-size: 1.2rem; cursor: pointer; }
+        .sub { font-weight: 600; color: var(--accent); font-size: 0.85rem; }
         .card { background: var(--card); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-        .card h3 { font-size: 16px; color: var(--sub); margin: 0 0 10px; text-transform: uppercase; }
-        .card p { font-size: 16px; line-height: 1.5; margin: 0 0 16px; }
+        .card h3 { font-size: 0.9rem; color: var(--sub); margin: 0 0 10px; text-transform: uppercase; }
+        .card p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 16px; }
         .audio-group { display: flex; flex-wrap: wrap; gap: 8px; }
-        .audio-btn { background: var(--bg); color: var(--accent); border: none; border-radius: 18px; padding: 8px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
+        .audio-btn { background: var(--bg); color: var(--accent); border: none; border-radius: 18px; padding: 9px 15px; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
         .audio-btn.playing { background: var(--accent); color: #fff; }
     </style>
 </head>
