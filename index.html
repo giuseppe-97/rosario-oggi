@@ -77,9 +77,7 @@
         }
 
         header { padding: 14px 0 16px; }
-        .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        h1 { font-size: 1.55rem; margin: 0; }
-        .btn-today { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 6px 12px; font-weight: 600; cursor: pointer; display: none; }
+        h1 { font-size: 1.55rem; margin: 0 0 8px; }
         .nav { display: flex; justify-content: space-between; align-items: center; background: var(--card); border-radius: 12px; padding: 8px 12px; }
         .nav button { background: none; border: none; color: var(--accent); font-size: 1.2rem; cursor: pointer; }
         .sub { font-weight: 600; color: var(--accent); font-size: 0.85rem; }
@@ -98,10 +96,7 @@
     </div>
 
     <header>
-        <div class="top">
-            <h1 id="title">Rosario di Oggi</h1>
-            <button id="today-btn" class="btn-today" onclick="goToday()">Oggi</button>
-        </div>
+        <h1 id="title">Rosario</h1>
         <div class="nav">
             <button onclick="changeDay(-1)">‹</button>
             <span id="subtitle" class="sub">Caricamento...</span>
@@ -178,11 +173,8 @@
 
         function render() {
             stopAudio();
-            const isToday = currDate.toDateString() === new Date().toDateString();
             const data = rosarioData[dayMap[currDate.getDay()]];
 
-            document.getElementById('title').textContent = isToday ? "Rosario di Oggi" : "Rosario";
-            document.getElementById('today-btn').style.display = isToday ? "none" : "inline-block";
             document.getElementById('subtitle').textContent = `${days[currDate.getDay()]} · ${data.title}`;
 
             document.getElementById('content').innerHTML = data.mysteries.map((m) => `
@@ -200,7 +192,6 @@
         }
 
         function changeDay(offset) { currDate.setDate(currDate.getDate() + offset); render(); }
-        function goToday() { currDate = new Date(); render(); }
 
         // Gestione Swipe
         let x0 = 0, y0 = 0;
