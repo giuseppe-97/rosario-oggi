@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rosario del Giorno</title>
 
-<link rel="icon" type="image/png" href="rosary3.png">
-<link rel="apple-touch-icon" href="rosary3.png">
+    <link rel="icon" type="image/png" href="rosary3.png">
+    <link rel="apple-touch-icon" href="rosary3.png">
     
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,12 +15,68 @@
 
     <style>
         html { font-size: 19px; }
-        :root { --bg: #f2f2f7; --card: #fff; --text: #000; --accent: #007aff; --sub: #6c757d; }
-        @media (prefers-color-scheme: dark) {
-            :root { --bg: #000; --card: #1c1c1e; --text: #fff; --accent: #0a84ff; --sub: #aeaeb2; }
+        :root { 
+            --bg: #f2f2f7; 
+            --bar-bg: rgba(242, 242, 247, 0.85);
+            --card: #fff; 
+            --text: #000; 
+            --accent: #007aff; 
+            --sub: #6c757d; 
+            --border: rgba(0, 0, 0, 0.08);
         }
-        body { font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom); touch-action: pan-y; }
-        header { padding: 16px 0; }
+        @media (prefers-color-scheme: dark) {
+            :root { 
+                --bg: #000; 
+                --bar-bg: rgba(0, 0, 0, 0.85);
+                --card: #1c1c1e; 
+                --text: #fff; 
+                --accent: #0a84ff; 
+                --sub: #aeaeb2; 
+                --border: rgba(255, 255, 255, 0.12);
+            }
+        }
+        body { 
+            font-family: -apple-system, system-ui, sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 0 16px env(safe-area-inset-bottom); 
+            touch-action: pan-y; 
+        }
+        
+        /* Barra superiore fissa con pillola Decina a destra */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background: var(--bar-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin: 0 -16px;
+            padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
+            border-bottom: 0.5px solid var(--border);
+        }
+        .decina-pill {
+            background: var(--card);
+            color: var(--accent);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        .decina-pill.playing {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        header { padding: 14px 0 16px; }
         .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
         h1 { font-size: 1.55rem; margin: 0; }
         .btn-today { background: var(--accent); color: #fff; border: none; border-radius: 12px; padding: 6px 12px; font-weight: 600; cursor: pointer; display: none; }
@@ -36,6 +92,10 @@
     </style>
 </head>
 <body>
+
+    <div class="sticky-bar">
+        <button id="decina-btn" class="decina-pill" onclick="toggleAudio(this, 'audio/decina-con-le-apostole.mp3')">▶ Decina</button>
+    </div>
 
     <header>
         <div class="top">
@@ -132,7 +192,6 @@
                     <div class="audio-group">
                         <button class="audio-btn" onclick="toggleAudio(this, '${m.audioLettura}')">▶ Lettura</button>
                         <button class="audio-btn" onclick="toggleAudio(this, '${m.audio}')">▶ Commento</button>
-                        <button class="audio-btn" onclick="toggleAudio(this, 'audio/decina-con-le-apostole.mp3')">▶ Decina</button>
                     </div>
                 </article>
             `).join('');
