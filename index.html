@@ -80,9 +80,56 @@
         .nav { display: flex; justify-content: space-between; align-items: center; background: var(--card); border-radius: 12px; padding: 8px 12px; }
         .nav button { background: none; border: none; color: var(--accent); font-size: 1.2rem; cursor: pointer; }
         .sub { font-weight: 600; color: var(--accent); font-size: 0.85rem; }
-        .card { background: var(--card); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-        .card h3 { font-size: 0.9rem; color: var(--sub); margin: 0 0 10px; text-transform: uppercase; }
-        .card p { font-size: 1.05rem; line-height: 1.55; margin: 0 0 16px; }
+        
+        .card { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-bottom: 14px; }
+        
+        /* Intestazione cliccabile (Accordion trigger) */
+        .mystery-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 0 0 12px 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--sub);
+            text-transform: uppercase;
+            text-align: left;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mystery-header .chevron {
+            font-size: 0.85rem;
+            transition: transform 0.25s ease;
+            color: var(--accent);
+            margin-left: 8px;
+        }
+        .card.open .mystery-header .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Contenitore testo a scomparsa */
+        .mystery-text {
+            display: none;
+            font-size: 1.05rem;
+            line-height: 1.55;
+            margin: 2px 0 16px 0;
+            padding-top: 10px;
+            border-top: 0.5px solid var(--border);
+        }
+        .card.open .mystery-text {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .audio-group { display: flex; flex-wrap: wrap; gap: 8px; }
         .audio-btn { background: var(--bg); color: var(--accent); border: none; border-radius: 18px; padding: 9px 15px; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
         .audio-btn.playing { background: var(--accent); color: #fff; }
@@ -169,6 +216,23 @@
             activeAudio.onended = stopAudio;
         }
 
+        function toggleMystery(headerBtn) {
+            const currentCard = headerBtn.closest('.card');
+            const isAlreadyOpen = currentCard.classList.contains('open');
+
+            // Effetto accordion: chiude tutte le altre card aperte
+            document.querySelectorAll('.card.open').forEach(card => {
+                card.classList.remove('open');
+                card.querySelector('.mystery-header').setAttribute('aria-expanded', 'false');
+            });
+
+            // Se non era già aperta, apre quella cliccata
+            if (!isAlreadyOpen) {
+                currentCard.classList.add('open');
+                headerBtn.setAttribute('aria-expanded', 'true');
+            }
+        }
+
         function render() {
             stopAudio();
             const data = rosarioData[dayMap[currDate.getDay()]];
@@ -177,8 +241,11 @@
 
             document.getElementById('content').innerHTML = data.mysteries.map((m) => `
                 <article class="card">
-                    <h3>${m.sub}</h3>
-                    <p>${m.text}</p>
+                    <button type="button" class="mystery-header" aria-expanded="false" onclick="toggleMystery(this)">
+                        <span>${m.sub}</span>
+                        <span class="chevron">▾</span>
+                    </button>
+                    <p class="mystery-text">${m.text}</p>
                     <div class="audio-group">
                         <button class="audio-btn" onclick="toggleAudio(this, '${m.audioLettura}')">▶ Lettura</button>
                         <button class="audio-btn" onclick="toggleAudio(this, '${m.audio}')">▶ Commento</button>
