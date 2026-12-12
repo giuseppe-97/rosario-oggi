@@ -44,7 +44,7 @@
             touch-action: pan-y; 
         }
         
-        /* Barra superiore fissa con pillola Decina a destra */
+                /* Barra superiore fissa con pillole Decina a destra */
         .sticky-bar {
             position: sticky;
             top: 0;
@@ -52,6 +52,7 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
+            gap: 8px;
             background: var(--bar-bg);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -152,6 +153,7 @@
 <body>
 
     <div class="sticky-bar">
+        <button id="decina-lat-btn" class="decina-pill" onclick="toggleAudio(this, 'audio/decina-con-ss-giovannipaoloii-e-pio.mp3')">▶ Decina LAT</button>
         <button id="decina-btn" class="decina-pill" onclick="toggleAudio(this, 'audio/decina-con-le-apostole.mp3')">▶ Decina</button>
     </div>
 
